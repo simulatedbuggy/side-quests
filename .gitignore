@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+*.exe
+*.o
+__pycache__/
+*.py[cod]
+.DS_Store
