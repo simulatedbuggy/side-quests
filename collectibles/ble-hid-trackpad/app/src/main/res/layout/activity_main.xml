@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <View
+        android:id="@+id/trackpad_area"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/keyboard_area"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#121212"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="~\n`" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="!\n1" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="@\n2" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="#\n3" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="$\n4" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="%\n5" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="^\n6" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="&amp;\n7" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/> <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="*\n8" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="(\n9" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text=")\n0" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="_\n-" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="+\n=" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="2.8" android:background="@drawable/bg_key" android:text="Backspace" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.5" android:background="@drawable/bg_key" android:text="Tab" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="Q" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="W" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="E" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="R" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="T" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="Y" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="U" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="I" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="O" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="P" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="{\n[" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="}\n]" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.5" android:background="@drawable/bg_key" android:text="|\n\\" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_caps_lock"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="2dp"
+                android:layout_weight="1.8"
+                android:background="@drawable/bg_key"
+                android:text="Caps •"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="A" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="S" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="D" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key_homing" android:text="F" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="G" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="H" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key_homing" android:text="J" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="K" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="L" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text=":\n;" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="&quot;\n'" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="2.2" android:background="@drawable/bg_key" android:text="Enter" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="2.4" android:background="@drawable/bg_key" android:text="Shift" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="Z" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="X" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="C" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="V" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="B" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="N" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="M" android:textColor="#FFFFFF" android:textSize="16sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="&lt;\n," android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="&gt;\n." android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1" android:background="@drawable/bg_key" android:text="?\n/" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="2.6" android:background="@drawable/bg_key" android:text="Shift" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Ctrl" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Fn" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Opt" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Cmd" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="5.4" android:background="@drawable/bg_key" android:text="SPACE" android:textColor="#777777" android:textSize="14sp" android:textStyle="bold" android:textAllCaps="false"/>
+
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Cmd" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="1.2" android:background="@drawable/bg_key" android:text="Opt" android:textColor="#FFFFFF" android:textSize="12sp" android:textAllCaps="false"/>
+
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="0.8" android:background="@drawable/bg_key" android:text="◀" android:textColor="#FFFFFF" android:textSize="14sp" />
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.8" android:orientation="vertical">
+                <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_key" android:text="▲" android:textColor="#FFFFFF" android:textSize="10sp" />
+                <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_key" android:text="▼" android:textColor="#FFFFFF" android:textSize="10sp" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="match_parent" android:layout_margin="2dp" android:layout_weight="0.8" android:background="@drawable/bg_key" android:text="▶" android:textColor="#FFFFFF" android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btn_toggle_mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        app:srcCompat="@drawable/ic_keyboard"
+        app:backgroundTint="#333333"
+        app:tint="#FFFFFF"
+        app:borderWidth="0dp"
+        app:elevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
