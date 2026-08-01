@@ -1,0 +1,31 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/DMux8Way.hdl
+/**
+ * 8-way demultiplexor:
+ * [a, b, c, d, e, f, g, h] = [in, 0,  0,  0,  0,  0,  0,  0] if sel = 000
+ *                            [0, in,  0,  0,  0,  0,  0,  0] if sel = 001
+ *                            [0,  0, in,  0,  0,  0,  0,  0] if sel = 010
+ *                            [0,  0,  0, in,  0,  0,  0,  0] if sel = 011
+ *                            [0,  0,  0,  0, in,  0,  0,  0] if sel = 100
+ *                            [0,  0,  0,  0,  0, in,  0,  0] if sel = 101
+ *                            [0,  0,  0,  0,  0,  0, in,  0] if sel = 110
+ *                            [0,  0,  0,  0,  0,  0,  0, in] if sel = 111
+ */
+CHIP DMux8Way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+
+    PARTS:
+    // Stage 1: Route 'in' to top half (a..d) or bottom half (e..h) using highest bit sel[2]
+    DMux(in=in, sel=sel[2], a=topGroup, b=bottomGroup);
+
+    // Stage 2: Split each half into pairs using middle bit sel[1]
+    DMux(in=topGroup,    sel=sel[1], a=groupA, b=groupB);
+    DMux(in=bottomGroup, sel=sel[1], a=groupC, b=groupD);
+    DMux(in=groupA, sel=sel[0], a=a, b=b);
+    DMux(in=groupB, sel=sel[0], a=c, b=d);
+    DMux(in=groupC, sel=sel[0], a=e, b=f);
+    DMux(in=groupD, sel=sel[0], a=g, b=h);
+}
