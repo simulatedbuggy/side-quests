@@ -1,0 +1,40 @@
+// Test File for Project 8 VM Translator Parser
+// Covers: Arithmetic, Push/Pop, Control Flow, and Functions
+
+function Main.fibonacci 1
+    // Fetch n (argument 0)
+    push argument 0
+    push constant 2
+    lt
+    if-goto IF_TRUE
+    goto IF_FALSE
+
+label IF_TRUE
+    push argument 0
+    return
+
+label IF_FALSE
+    // fibonacci(n - 1)
+    push argument 0
+    push constant 1
+    sub
+    call Main.fibonacci 1
+
+    // fibonacci(n - 2)
+    push argument 0
+    push constant 2
+    sub
+    call Main.fibonacci 1
+
+    // Sum results
+    add
+    return
+
+function Main.main 2
+    push constant 4
+    pop local 0
+    push local 0
+    call Main.fibonacci 1
+    pop static 0
+    label WHILE
+    goto WHILE

@@ -1,0 +1,7 @@
+// Basic arithmetic and push/pop operations
+push constant 10
+pop local 0
+push argument 1
+add
+sub
+eq
