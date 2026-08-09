@@ -1,0 +1,12 @@
+// Main.jack
+class Main {
+    function void main() {
+        var TypingTest test;
+        while (true) {
+            let test = TypingTest.new();
+            do test.run();
+            do test.dispose();
+        }
+        return;
+    }
+}

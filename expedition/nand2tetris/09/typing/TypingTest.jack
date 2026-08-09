@@ -1,0 +1,172 @@
+// TypingTest.jack - High-Speed Non-Blocking Reader
+class TypingTest {
+    field String targetText;
+    field int textLength;
+
+    constructor TypingTest new() {
+        let targetText = "the quick brown fox jumps over the lazy dog";
+        let textLength = targetText.length();
+        return this;
+    }
+
+    method void renderUI() {
+        do Screen.clearScreen();
+        do Output.moveCursor(2, 20);
+        do Output.printString("--- JACK TYPE TEST ---");
+        
+        do Output.moveCursor(5, 4);
+        do Output.printString("Target Text:");
+        
+        do Output.moveCursor(7, 4);
+        do Output.printString(targetText);
+
+        do Output.moveCursor(12, 4);
+        do Output.printString("Start typing when ready. Press ESC to restart.");
+        
+        do Screen.setColor(true);
+        do Screen.drawRectangle(20, 30, 490, 32);
+        do Screen.drawRectangle(20, 180, 490, 182);
+
+        return;
+    }
+
+    method void run() {
+        var char key, expectedChar, lastKey;
+        var int cursorIndex, correctHits, totalHits;
+        var int timeTicks; // 10ms tick resolution
+        var boolean started, finished;
+        var int grossWPM, netWPM, accuracy;
+
+        let cursorIndex = 0;
+        let correctHits = 0;
+        let totalHits = 0;
+        let timeTicks = 0;
+        let lastKey = 0; // Tracks previous key state to prevent holding repeat
+        let started = false;
+        let finished = false;
+
+        do renderUI();
+        do Output.moveCursor(9, 4);
+
+        while (~finished) {
+            let key = Keyboard.keyPressed();
+
+            // Track time in precise 10ms intervals
+            if (started & (~finished)) {
+                let timeTicks = timeTicks + 1;
+            }
+
+            // ESC Key (140) restarts test
+            if (key = 140) {
+                return;
+            }
+
+            // NON-BLOCKING KEYPRESS DETECTOR
+            // Trigger ONLY when key changes from 0 -> new key
+            if ((~(key = 0)) & (~(key = lastKey))) {
+                if ((key > 31) & (key < 127)) {
+                    if (~started) {
+                        let started = true; // Timer begins on exact first key stroke
+                    }
+
+                    if (cursorIndex < textLength) {
+                        let expectedChar = targetText.charAt(cursorIndex);
+                        let totalHits = totalHits + 1;
+
+                        if (key = expectedChar) {
+                            let correctHits = correctHits + 1;
+                            do Output.printChar(key); // Print correct character
+                        } else {
+                            do Output.printChar(42); // Print '*' error indicator
+                        }
+
+                        let cursorIndex = cursorIndex + 1;
+
+                        if (cursorIndex = textLength) {
+                            let finished = true;
+                        }
+                    }
+                }
+            }
+
+            // Save key state for edge detection (release tracking)
+            let lastKey = key;
+
+            // Ultra-responsive 10ms polling rate (100 Hz sampling)
+            do Sys.wait(10);
+        }
+
+        // --- ACCURATE WPM CALCULATION ---
+        // timeTicks * 10ms = total time in ms
+        // Time in minutes = (timeTicks * 10) / 60000 = timeTicks / 6000
+        // Gross WPM = (totalHits / 5) / (timeTicks / 6000) = (totalHits * 1200) / timeTicks
+
+        if (timeTicks > 0) {
+            let grossWPM = (totalHits * 1200) / timeTicks;
+        } else {
+            let grossWPM = 0;
+        }
+
+        if (totalHits > 0) {
+            let accuracy = (correctHits * 100) / totalHits;
+        } else {
+            let accuracy = 0;
+        }
+
+        let netWPM = (grossWPM * accuracy) / 100;
+
+        // Display Result Card
+        do renderResults(netWPM, grossWPM, accuracy, timeTicks / 100);
+
+        // Wait for SPACE or ESC to restart
+        while (true) {
+            let key = Keyboard.keyPressed();
+            if ((key = 32) | (key = 140)) {
+                return;
+            }
+        }
+
+        return;
+    }
+
+    method void renderResults(int netWPM, int grossWPM, int acc, int seconds) {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(40, 120, 470, 230);
+        
+        do Screen.setColor(true);
+        do Screen.drawRectangle(40, 120, 470, 230);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(42, 122, 468, 228);
+
+        do Screen.setColor(true);
+        do Output.moveCursor(12, 18);
+        do Output.printString("=== MONKEYTYPE RESULTS ===");
+
+        do Output.moveCursor(14, 10);
+        do Output.printString("WPM (Net): ");
+        do Output.printInt(netWPM);
+
+        do Output.moveCursor(14, 32);
+        do Output.printString("Raw WPM: ");
+        do Output.printInt(grossWPM);
+
+        do Output.moveCursor(16, 10);
+        do Output.printString("Accuracy:  ");
+        do Output.printInt(acc);
+        do Output.printString("%");
+
+        do Output.moveCursor(16, 32);
+        do Output.printString("Time:    ");
+        do Output.printInt(seconds);
+        do Output.printString("s");
+
+        do Output.moveCursor(19, 14);
+        do Output.printString("Press SPACE or ESC to Retry");
+        return;
+    }
+
+    method void dispose() {
+        do targetText.dispose();
+        return;
+    }
+}

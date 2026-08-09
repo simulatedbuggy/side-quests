@@ -1,0 +1,103 @@
+// NeuralNet.jack - With Debug Activation Logging
+class NeuralNet {
+
+    function int predictMove(Array board) {
+        var Array w1, b1, w2, b2;
+        var Array hidden, output;
+        var int i, j, sum, val;
+        var int bestMove, bestScore;
+
+        let w1 = Weights.getW1();
+        let b1 = Weights.getB1();
+        let w2 = Weights.getW2();
+        let b2 = Weights.getB2();
+
+        let hidden = Array.new(32);
+        let output = Array.new(9);
+
+        // --- LAYER 1: Input (9) -> Hidden (32) ---
+        let j = 0;
+        while (j < 32) {
+            let sum = 0;
+            let i = 0;
+            while (i < 9) {
+                let val = board[i];
+                let sum = sum + (val * w1[(i * 32) + j]);
+                let i = i + 1;
+            }
+
+            let sum = (sum / 100) + b1[j];
+
+            if (sum < 0) {
+                let hidden[j] = 0;
+            } else {
+                let hidden[j] = sum;
+            }
+            let j = j + 1;
+        }
+
+        // --- LAYER 2: Hidden (32) -> Output (9) ---
+        let j = 0;
+        while (j < 9) {
+            let sum = 0;
+            let i = 0;
+            while (i < 32) {
+                let sum = sum + (hidden[i] * w2[(i * 9) + j]);
+                let i = i + 1;
+            }
+            let output[j] = (sum / 100) + b2[j];
+            let j = j + 1;
+        }
+
+        // --- DEBUG ACTIVATION LOG ---
+        // Clear and print raw output scores at the bottom of the screen (Row 18-21)
+        do Output.moveCursor(18, 0);
+        do Output.printString("--- AI ACTIVATION LOG ---      ");
+        do Output.moveCursor(19, 0);
+        do Output.printString("Scores:                        ");
+        
+        let j = 0;
+        while (j < 9) {
+            do Output.moveCursor(20, j * 7);
+            // Print cell index and its score
+            do Output.printString("[");
+            do Output.printInt(j);
+            do Output.printString(":");
+            do Output.printInt(output[j]);
+            do Output.printString("] ");
+            let j = j + 1;
+        }
+
+        // --- SELECT BEST VALID MOVE ---
+        let bestMove = -1;
+        let bestScore = -32000;
+        let j = 0;
+        while (j < 9) {
+            if (board[j] = 0) { // Cell must be empty
+                if (output[j] > bestScore) {
+                    let bestScore = output[j];
+                    let bestMove = j;
+                }
+            }
+            let j = j + 1;
+        }
+
+        // Print chosen move
+        do Output.moveCursor(22, 0);
+        do Output.printString("AI Chose Cell: ");
+        do Output.printInt(bestMove);
+        do Output.printString(" (Score: ");
+        do Output.printInt(bestScore);
+        do Output.printString(")   ");
+
+        // Clean up heap allocations
+        do w1.dispose();
+        do b1.dispose();
+        do w2.dispose();
+        do b2.dispose();
+        do hidden.dispose();
+        do output.dispose();
+
+        return bestMove;
+    }
+}

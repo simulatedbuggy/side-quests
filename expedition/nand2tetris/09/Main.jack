@@ -1,0 +1,11 @@
+// Main.jack
+class Main {
+    function void main() {
+        var Game game;
+        while (true) {
+            let game = Game.new();
+            do game.run();
+        }
+        return;
+    }
+}

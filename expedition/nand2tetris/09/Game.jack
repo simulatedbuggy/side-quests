@@ -1,0 +1,172 @@
+// Game.jack - High-resolution vector UI
+class Game {
+    field Array board;
+
+    constructor Game new() {
+        var int i;
+        let board = Array.new(9);
+        let i = 0;
+        while (i < 9) {
+            let board[i] = 0;
+            let i = i + 1;
+        }
+        return this;
+    }
+
+    method void drawGrid() {
+        do Screen.clearScreen();
+        
+        // Title and Header Instructions
+        do Output.moveCursor(0, 14);
+        do Output.printString("Nand2Tetris Neural Net Tic-Tac-Toe");
+        do Output.moveCursor(2, 12);
+        do Output.printString("Press Keys 1-9 to Play | R to Reset");
+
+        // Vertical Grid Lines (Centered horizontally)
+        do Screen.setColor(true);
+        do Screen.drawLine(210, 50, 210, 200);
+        do Screen.drawLine(212, 50, 212, 200); // Double line for thickness
+
+        do Screen.drawLine(260, 50, 260, 200);
+        do Screen.drawLine(262, 50, 262, 200);
+
+        // Horizontal Grid Lines
+        do Screen.drawLine(160, 100, 312, 100);
+        do Screen.drawLine(160, 102, 312, 102);
+
+        do Screen.drawLine(160, 150, 312, 150);
+        do Screen.drawLine(160, 152, 312, 152);
+
+        return;
+    }
+
+    // Draws a large, bold 'X' centered in a specific cell index (0..8)
+    method void drawX(int cellIndex) {
+        var int row, col, centerX, centerY, offset;
+        
+        let row = cellIndex / 3;
+        let col = cellIndex - (row * 3);
+
+        // Calculate pixel center for cell
+        let centerX = 185 + (col * 51);
+        let centerY = 75 + (row * 50);
+        let offset = 14; // Size of X arm
+
+        do Screen.setColor(true);
+        
+        // Primary Diagonals
+        do Screen.drawLine(centerX - offset, centerY - offset, centerX + offset, centerY + offset);
+        do Screen.drawLine(centerX - offset, centerY + offset, centerX + offset, centerY - offset);
+
+        // Bold stroke offset for thick appearance
+        do Screen.drawLine(centerX - offset + 1, centerY - offset, centerX + offset + 1, centerY + offset);
+        do Screen.drawLine(centerX - offset - 1, centerY - offset, centerX + offset - 1, centerY + offset);
+        do Screen.drawLine(centerX - offset + 1, centerY + offset, centerX + offset + 1, centerY - offset);
+        do Screen.drawLine(centerX - offset - 1, centerY + offset, centerX + offset - 1, centerY - offset);
+
+        return;
+    }
+
+    // Draws a large, bold 'O' centered in a specific cell index (0..8)
+    method void drawO(int cellIndex) {
+        var int row, col, centerX, centerY;
+        
+        let row = cellIndex / 3;
+        let col = cellIndex - (row * 3);
+
+        let centerX = 185 + (col * 51);
+        let centerY = 75 + (row * 50);
+
+        // Outer black circle
+        do Screen.setColor(true);
+        do Screen.drawCircle(centerX, centerY, 16);
+
+        // Inner white cutout to form a thick ring
+        do Screen.setColor(false);
+        do Screen.drawCircle(centerX, centerY, 12);
+
+        return;
+    }
+
+    method void renderBoard() {
+        var int i;
+        let i = 0;
+        while (i < 9) {
+            if (board[i] = 1) {
+                do drawX(i);
+            }
+            if (board[i] = -1) {
+                do drawO(i);
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method int checkWinner() {
+        if ((~(board[0]=0)) & (board[0]=board[1]) & (board[1]=board[2])) { return board[0]; }
+        if ((~(board[3]=0)) & (board[3]=board[4]) & (board[4]=board[5])) { return board[3]; }
+        if ((~(board[6]=0)) & (board[6]=board[7]) & (board[7]=board[8])) { return board[6]; }
+        if ((~(board[0]=0)) & (board[0]=board[3]) & (board[3]=board[6])) { return board[0]; }
+        if ((~(board[1]=0)) & (board[1]=board[4]) & (board[4]=board[7])) { return board[1]; }
+        if ((~(board[2]=0)) & (board[2]=board[5]) & (board[5]=board[8])) { return board[2]; }
+        if ((~(board[0]=0)) & (board[0]=board[4]) & (board[4]=board[8])) { return board[0]; }
+        if ((~(board[2]=0)) & (board[2]=board[4]) & (board[4]=board[6])) { return board[2]; }
+        return 0;
+    }
+
+    method void run() {
+        var char key;
+        var int move, aiMove, winner;
+        var boolean gameOver;
+
+        let gameOver = false;
+        do drawGrid();
+
+        while (true) {
+            let key = Keyboard.keyPressed();
+
+            // Keys '1' through '9'
+            if ((key > 48) & (key < 58) & (~gameOver)) {
+                let move = key - 49; // Convert ASCII '1'-'9' -> index 0-8
+
+                if (board[move] = 0) {
+                    let board[move] = 1; // Human plays X
+                    do renderBoard();
+
+                    let winner = checkWinner();
+                    if (~(winner = 0)) {
+                        do Output.moveCursor(20, 22);
+                        do Output.printString("Result: You Win!");
+                        let gameOver = true;
+                    } else {
+                        // AI Turn
+                        let aiMove = NeuralNet.predictMove(board);
+                        if (~(aiMove = -1)) {
+                            let board[aiMove] = -1; // AI plays O
+                            do renderBoard();
+                        }
+
+                        let winner = checkWinner();
+                        if (~(winner = 0)) {
+                            do Output.moveCursor(20, 18);
+                            do Output.printString("Result: Neural Net AI Wins!");
+                            let gameOver = true;
+                        }
+                    }
+                }
+                do Sys.wait(200); // Key debounce
+            }
+
+            // 'R' or 'r' key to reset game
+            if ((key = 82) | (key = 114)) {
+                return;
+            }
+        }
+        return;
+    }
+
+    method void dispose() {
+        return;
+    }
+}

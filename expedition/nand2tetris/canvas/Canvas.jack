@@ -1,0 +1,116 @@
+// Canvas.jack - Sticky Brush Toggle Mode
+class Canvas {
+    field int cursorX, cursorY;
+    field int prevX, prevY;
+    field int canvasLeft, canvasTop, canvasSize;
+    field int brushSize;
+    field boolean isPainting; // Stores whether paint mode is ON or OFF
+
+    constructor Canvas new(int x, int y, int size) {
+        let canvasLeft = x;
+        let canvasTop = y;
+        let canvasSize = size;
+        let brushSize = 5;
+        let isPainting = false; // Starts in hover mode
+
+        let cursorX = x + (size / 2);
+        let cursorY = y + (size / 2);
+        let prevX = cursorX;
+        let prevY = cursorY;
+
+        do drawBorder();
+        return this;
+    }
+
+    method void drawBorder() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(canvasLeft - 1, canvasTop - 1, canvasLeft + canvasSize + 1, canvasTop + canvasSize + 1);
+        
+        do Screen.setColor(false);
+        do Screen.drawRectangle(canvasLeft, canvasTop, canvasLeft + canvasSize, canvasTop + canvasSize);
+        return;
+    }
+
+    method void run() {
+        var char key;
+        var boolean exit;
+        var boolean spacePressed;
+        let exit = false;
+        let spacePressed = false;
+
+        while (~exit) {
+            let key = Keyboard.keyPressed();
+
+            let prevX = cursorX;
+            let prevY = cursorY;
+
+            // 1. Toggle Paint Mode on SPACEBAR press (Key Debounced)
+            if (key = 32) {
+                if (~spacePressed) { // Trigger only on fresh keydown
+                    let isPainting = ~isPainting; // Toggle true/false
+                    let spacePressed = true;
+                }
+            } else {
+                let spacePressed = false; // Reset debounce when SPACE is released
+            }
+
+            // 2. Movement Controls (Arrow Keys)
+            if (key = 130) { // Left
+                if (cursorX > canvasLeft) {
+                    let cursorX = cursorX - 2;
+                }
+            }
+            if (key = 132) { // Right
+                if (cursorX < (canvasLeft + canvasSize - brushSize - 1)) {
+                    let cursorX = cursorX + 2;
+                }
+            }
+            if (key = 131) { // Up
+                if (cursorY > canvasTop) {
+                    let cursorY = cursorY - 2;
+                }
+            }
+            if (key = 133) { // Down
+                if (cursorY < (canvasTop + canvasSize - brushSize - 1)) {
+                    let cursorY = cursorY + 2;
+                }
+            }
+
+            // 3. Clear Canvas ('C' or 'c')
+            if ((key = 67) | (key = 99)) {
+                do Screen.setColor(false);
+                do Screen.drawRectangle(canvasLeft, canvasTop, canvasLeft + canvasSize, canvasTop + canvasSize);
+                let isPainting = false; // Reset to hover mode
+            }
+
+            // 4. Finish Drawing (ENTER)
+            if (key = 128) {
+                let exit = true;
+            }
+
+            // 5. Render Painting or Cursor Indicator
+            if (isPainting) {
+                // Stamp thick brush stroke
+                do Screen.setColor(true);
+                do Screen.drawRectangle(cursorX, cursorY, cursorX + brushSize, cursorY + brushSize);
+            } else {
+                // Hover Mode: Erase old single-pixel cursor dot if position changed
+                if (~((prevX = cursorX) & (prevY = cursorY))) {
+                    do Screen.setColor(false);
+                    do Screen.drawPixel(prevX, prevY);
+                }
+                // Draw current cursor dot
+                do Screen.setColor(true);
+                do Screen.drawPixel(cursorX, cursorY);
+            }
+
+            do Sys.wait(15);
+        }
+
+        return;
+    }
+
+    method void dispose() {
+        return;
+    }
+}
