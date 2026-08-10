@@ -1,0 +1,16 @@
+// Tests class declaration, var declarations, and statements
+class Main {
+    field int x, y;
+    static boolean isReady;
+
+    function void main() {
+        var int count;
+        let count = 15;
+        if (count > 10) {
+            do Output.printString("Greater");
+        } else {
+            do Output.printInt(count);
+        }
+        return;
+    }
+}
