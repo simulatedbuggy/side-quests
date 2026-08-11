@@ -1,0 +1,69 @@
+// Tests constructors, methods, static/field vars, nested arrays, and complex loops
+class TestComplex {
+    field int x, y;
+    field Array grid;
+    static int totalCount;
+    static boolean isInitialized;
+
+    /** Constructor: Tests memory allocation and field initialization */
+    constructor TestComplex new(int startX, int startY, int size) {
+        let x = startX;
+        let y = startY;
+        let grid = Array.new(size);
+        let totalCount = totalCount + 1;
+        let isInitialized = true;
+        return this;
+    }
+
+    /** Method: Tests 'this' handling, unary ops, and complex expression arithmetic */
+    method int calculateOffset(int scale, boolean invert) {
+        var int result;
+        let result = (x * scale) + (y / 2) - 5;
+        
+        if (invert) {
+            let result = -result;
+        }
+        
+        if (~isInitialized) {
+            let result = 0;
+        }
+
+        return result;
+    }
+
+    /** Method: Tests complex array manipulation (a[i] = b[j]) */
+    method void swapAndIncrement(Array target, int i, int j) {
+        var int temp;
+        // Tests reading from one array index and writing to another
+        let temp = grid[i];
+        let grid[i] = target[j] + 1;
+        let target[j] = temp;
+        return;
+    }
+
+    /** Function: Tests static function calling, local method calls, and nested loops */
+    function int processMatrix(TestComplex obj, int limit) {
+        var int i, sum;
+        let i = 0;
+        let sum = 0;
+
+        while (i < limit) {
+            if ((i > 2) & ~(obj == null)) {
+                // Internal method call on passed object
+                let sum = sum + obj.calculateOffset(i, false);
+            } else {
+                let sum = sum + (i * 2);
+            }
+            let i = i + 1;
+        }
+
+        return sum;
+    }
+
+    /** Method: Disposes memory */
+    method void dispose() {
+        do grid.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+}
