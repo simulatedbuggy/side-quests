@@ -1,0 +1,94 @@
+/**
+ * Memory operations library.
+ */
+class Memory {
+    static Array ram;
+    static Array freeList;
+
+    /** Initializes memory offset and the heap free list. */
+    function void init() {
+        let ram = 0;
+        
+        // Heap spans 2048 to 16383 (length 14336)
+        let freeList = 2048;
+        let freeList[0] = 14336; // length of initial block
+        let freeList[1] = 0;     // next pointer (null / end of list)
+        return;
+    }
+
+    /** Returns the RAM value at the given address. */
+    function int peek(int address) {
+        return ram[address];
+    }
+
+    /** Sets the RAM value at the given address to the given value. */
+    function void poke(int address, int value) {
+        let ram[address] = value;
+        return;
+    }
+
+    /** Finds an available RAM block of the given size and returns
+     *  a reference to its base address. */
+    function int alloc(int size) {
+        var Array currBlock, prevBlock, nextBlock, blockToAlloc;
+        var int totalNeeded;
+
+        // Size needed = requested size + 2 words for segment length and next ptr
+        let totalNeeded = size + 2;
+        let currBlock = freeList;
+        let prevBlock = 0;
+
+        // First-fit search: look for a block with length >= totalNeeded
+        while (~(currBlock = 0)) {
+            if (~(currBlock[0] < totalNeeded)) {
+                // Case 1: Can split the block
+                if (currBlock[0] > (totalNeeded + 2)) {
+                    // Reduce current block length by totalNeeded
+                    let currBlock[0] = currBlock[0] - totalNeeded;
+                    
+                    // Carve out allocated block from the top end
+                    let blockToAlloc = currBlock + currBlock[0];
+                    let blockToAlloc[0] = totalNeeded;
+                    let blockToAlloc[1] = 0;
+                } 
+                // Case 2: Take the entire block
+                else {
+                    let nextBlock = currBlock[1];
+                    
+                    // Unlink currBlock from freeList
+                    if (prevBlock = 0) {
+                        let freeList = nextBlock;
+                    } else {
+                        let prevBlock[1] = nextBlock;
+                    }
+                    
+                    let blockToAlloc = currBlock;
+                }
+
+                // Return pointer to payload (skipping block overhead)
+                return blockToAlloc + 2;
+            }
+
+            let prevBlock = currBlock;
+            let currBlock = currBlock[1];
+        }
+
+        // Return 0 if heap allocation fails (out of memory)
+        return 0;
+    }
+
+    /** Deallocates the given object (cast as an array) by making it available
+     *  for future allocations. */
+    function void dealloc(Array o) {
+        var Array segment;
+
+        // Base header is 2 words before the payload pointer
+        let segment = o - 2;
+
+        // Append freed segment to the head of freeList
+        let segment[1] = freeList;
+        let freeList = segment;
+
+        return;
+    }
+}
